@@ -2124,6 +2124,54 @@ td a, th a { color:var(--brand-accent-hover); font-weight:600; }
   .head-nav.is-open li.sub-open > .sub-toggle svg { transform:rotate(180deg); }
   .head-nav.is-open .sub-menu a { white-space:normal; padding:12px 0; }
 }
+
+/* =====================================================================
+   HEADER v2 18/12 — theo ảnh user gửi: menu chữ đậm vừa 16px màu chữ chính,
+   mục cha KHÔNG tô xanh/gạch chân; nút hotline = viên thuốc đỏ, vòng tròn
+   trắng chứa icon, nhãn "HOTLINE TƯ VẤN" + số lớn, quầng hồng bên ngoài.
+   KHÔNG khai display cho .head-tel ở đây — rule ẩn ở ≤767px phải còn thắng.
+   ===================================================================== */
+.head-in { gap:16px; min-height:80px; }
+.head-logo, .head-tel { flex:none; }
+.head-nav > ul { gap:16px; }
+.head-nav > ul > li > a { font-size:16px; font-weight:500; color:var(--brand-text); white-space:nowrap; }
+.head-nav > ul > li > a:hover { color:var(--brand-accent); }
+.head-nav li.is-current > a { color:var(--brand-text); font-weight:500; box-shadow:none; }
+.head-nav > ul > li > .sub-toggle { width:20px; margin-left:2px; color:var(--brand-text); }
+.head-nav > ul > li > .sub-toggle svg { width:16px; height:16px; }
+/* Đỏ lấy từ ảnh mẫu (#C8281F), đậm hơn --brand-cta #FF0000 để chữ trắng đọc rõ. */
+.head-tel { gap:10px; padding:5px 22px 5px 5px; min-height:48px; border:0;
+      border-radius:999px; background:#C8281F; color:#fff;
+      box-shadow:0 0 0 7px rgba(200,40,31,.12), 0 6px 18px rgba(200,40,31,.22);
+      transition:background .2s, box-shadow .2s; }
+.head-tel:hover { background:#B0221A; color:#fff;
+      box-shadow:0 0 0 9px rgba(200,40,31,.16), 0 8px 22px rgba(200,40,31,.28); }
+.head-tel .ht-ico { flex:none; display:grid; place-items:center; width:38px; height:38px;
+      border-radius:50%; background:#fff; color:#C8281F; }
+.head-tel .ht-ico svg { width:18px; height:18px; }
+.head-tel .ht-txt { display:flex; flex-direction:column; line-height:1.1; }
+.head-tel .ht-lbl { font-size:11px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; }
+.head-tel .ht-num { font-size:19px; font-weight:800; letter-spacing:.01em; }
+@media (max-width:1199px) and (min-width:901px) {
+  .head-in { gap:14px; }
+  .head-nav > ul { gap:10px; }
+  .head-nav > ul > li > a { font-size:14.5px; padding-inline:2px; }
+  .head-nav > ul > li > .sub-toggle { width:16px; margin-left:0; }
+  .head-tel { padding-right:14px; gap:8px; }
+  .head-tel .ht-ico { width:32px; height:32px; }
+  .head-tel .ht-num { font-size:16px; }
+}
+/* 901–1079px: đủ chỗ cho 7 mục menu nhưng không đủ cho cả nút hotline 172px
+   → chỉ còn vòng icon. Nhãn + số ẨN BẰNG CLIP chứ không display:none, để con
+   số vẫn là chữ trong HTML (bẫy "số ở header không có" — xem rule ≤767px). */
+@media (max-width:1079px) and (min-width:901px) {
+  .head-tel { padding:5px; }
+  .head-tel .ht-txt { position:absolute; width:1px; height:1px; overflow:hidden;
+        clip:rect(0 0 0 0); white-space:nowrap; }
+}
+@media (max-width:900px) {
+  .head-nav.is-open > ul > li > a { font-size:16px; }
+}
 </style>
 </head>
 <body>
@@ -2191,7 +2239,7 @@ td a, th a { color:var(--brand-accent-hover); font-weight:600; }
         <li><a href="https://baovengayvademtaybacsg.com/lien-he/">Liên hệ</a></li>
       </ul>
     </nav>
-    <a class="head-tel" href="tel:0931638768" aria-label="Gọi hotline 0931 638 768"><svg class="ico-mb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3h3l1.5 4-2 1.5a12 12 0 0 0 5.5 5.5L16 12l4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4 6.2 2 2 0 0 1 6 4Z"/><path d="M15 4.5a5 5 0 0 1 4 4"/><path d="M14.5 1.8a8 8 0 0 1 6.7 6.7"/></svg> 0931 638 768</a>
+    <a class="head-tel" href="tel:0931638768" aria-label="Gọi hotline tư vấn 0931 638 768"><span class="ht-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3h3l1.5 4-2 1.5a12 12 0 0 0 5.5 5.5L16 12l4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4 6.2 2 2 0 0 1 6 4Z"/><path d="M15 4.5a5 5 0 0 1 4 4"/><path d="M14.5 1.8a8 8 0 0 1 6.7 6.7"/></svg></span><span class="ht-txt"><span class="ht-lbl">Hotline tư vấn</span><span class="ht-num">0931 638 768</span></span></a>
   </div>
 </header>
 
