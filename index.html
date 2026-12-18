@@ -2083,95 +2083,103 @@ td a, th a { color:var(--brand-accent-hover); font-weight:600; }
 }
 
 /* =====================================================================
-   MENU 18/12 — khớp menu site thật (7 mục, 4 mục có menu con, KCN có cấp 3)
+   MENU 3 CẤP (18/12/2026) — khớp menu live. Desktop: hover / focus-within
+   / nút mũi tên đều mở được. ≤1140px: menu gập (nút ☰), menu con mở bằng
+   nút mũi tên.
    ===================================================================== */
-.head-nav > ul > li { position:relative; display:flex; align-items:center; }
-.head-nav .sub-toggle { display:inline-flex; align-items:center; justify-content:center;
-      width:22px; min-height:44px; padding:0; margin-left:-2px; background:none; border:0;
-      color:var(--brand-text); cursor:pointer; }
-.head-nav .sub-toggle svg { width:15px; height:15px; transition:transform .2s; }
-.head-nav li.is-current > a { color:var(--brand-accent); font-weight:700;
-      box-shadow:inset 0 -3px 0 var(--brand-accent); }
-.head-nav .sub-menu { display:none; position:absolute; top:100%; left:0; z-index:70;
-      flex-direction:column; gap:0; min-width:290px; padding:8px 0;
-      background:var(--brand-bg); border:1px solid var(--brand-border);
-      border-radius:8px; box-shadow:0 12px 32px rgba(0,0,0,.12); }
-.head-nav .sub-menu li { position:relative; display:flex; align-items:center; }
-.head-nav .sub-menu a { display:block; flex:1; padding:10px 18px; min-height:0;
-      font-weight:500; white-space:nowrap; box-shadow:none; }
-.head-nav .sub-menu a[aria-current="page"] { color:var(--brand-accent); font-weight:700; box-shadow:none; }
-.head-nav .sub-menu .sub-toggle { min-height:36px; margin-right:10px; transform:rotate(-90deg); }
-.head-nav .sub-menu .sub-menu { top:-9px; left:100%; }
-@media (min-width:901px) {
-  .head-nav li[data-sub]:hover > .sub-menu,
-  .head-nav li[data-sub]:focus-within > .sub-menu,
-  .head-nav li.sub-open > .sub-menu { display:flex; }
-  .head-nav > ul > li[data-sub]:hover > .sub-toggle svg { transform:rotate(180deg); }
-}
-@media (max-width:1199px) and (min-width:901px) {
-  .head-nav ul { gap:6px; }
-  .head-logo img { width:160px; }
-}
-@media (max-width:900px) {
-  .head-nav.is-open { max-height:calc(100vh - 72px); overflow-y:auto; }
-  .head-nav.is-open li { flex-wrap:wrap; }
-  .head-nav.is-open li > a { flex:1; }
-  .head-nav.is-open .sub-toggle { width:48px; min-height:48px; margin:0;
-        border-bottom:1px solid var(--brand-border); transform:none; }
-  .head-nav.is-open .sub-menu { position:static; flex-basis:100%; min-width:0;
-        padding:0 0 0 16px; border:0; border-radius:0; box-shadow:none; }
-  .head-nav.is-open li.sub-open > .sub-menu { display:flex; }
-  .head-nav.is-open li.sub-open > .sub-toggle svg { transform:rotate(180deg); }
-  .head-nav.is-open .sub-menu a { white-space:normal; padding:12px 0; }
-}
+:root { --brand-menu-shadow: 0 14px 32px rgba(3,34,75,.14); }
+.head-nav .nav-l1 { align-items:center; }
+.head-nav li { position:relative; }
+.head-nav .has-sub { display:flex; align-items:center; }
+.head-nav .nav-l1 { flex-wrap:nowrap; gap:14px; }   /* 20→14: chữ đậm + nút gọi mới cần thêm ~15px */
+.site-head .head-in { gap:20px; }
+.head-nav .nav-l1 > li { flex:none; }
+.head-nav .nav-l1 > li > a { font-size:var(--brand-fs-sm); white-space:nowrap; }  /* không cho chữ menu gãy dòng */
+.head-tel, .head-logo { flex:none; }
+.head-nav .nav-l1 > li > a { font-weight:700; }   /* menu cấp 1 in đậm (user 18/12) */
+.has-sub > .sub-toggle { color:var(--brand-text); }
 
-/* =====================================================================
-   HEADER v2 18/12 — theo ảnh user gửi: menu chữ đậm vừa 16px màu chữ chính,
-   mục cha KHÔNG tô xanh/gạch chân; nút hotline = viên thuốc đỏ, vòng tròn
-   trắng chứa icon, nhãn "HOTLINE TƯ VẤN" + số lớn, quầng hồng bên ngoài.
-   KHÔNG khai display cho .head-tel ở đây — rule ẩn ở ≤767px phải còn thắng.
-   ===================================================================== */
-.head-in { gap:16px; min-height:80px; }
-.head-logo, .head-tel { flex:none; }
-.head-nav > ul { gap:16px; }
-.head-nav > ul > li > a { font-size:16px; font-weight:500; color:var(--brand-text); white-space:nowrap; }
-.head-nav > ul > li > a:hover { color:var(--brand-accent); }
-.head-nav li.is-current > a { color:var(--brand-text); font-weight:500; box-shadow:none; }
-.head-nav > ul > li > .sub-toggle { width:20px; margin-left:2px; color:var(--brand-text); }
-.head-nav > ul > li > .sub-toggle svg { width:16px; height:16px; }
-/* Đỏ lấy từ ảnh mẫu (#C8281F), đậm hơn --brand-cta #FF0000 để chữ trắng đọc rõ. */
-.head-tel { gap:10px; padding:5px 22px 5px 5px; min-height:48px; border:0;
-      border-radius:999px; background:#C8281F; color:#fff;
-      box-shadow:0 0 0 7px rgba(200,40,31,.12), 0 6px 18px rgba(200,40,31,.22);
-      transition:background .2s, box-shadow .2s; }
-.head-tel:hover { background:#B0221A; color:#fff;
-      box-shadow:0 0 0 9px rgba(200,40,31,.16), 0 8px 22px rgba(200,40,31,.28); }
-.head-tel .ht-ico { flex:none; display:grid; place-items:center; width:38px; height:38px;
-      border-radius:50%; background:#fff; color:#C8281F; }
-.head-tel .ht-ico svg { width:18px; height:18px; }
-.head-tel .ht-txt { display:flex; flex-direction:column; line-height:1.1; }
-.head-tel .ht-lbl { font-size:11px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; }
-.head-tel .ht-num { font-size:19px; font-weight:800; letter-spacing:.01em; }
-@media (max-width:1199px) and (min-width:901px) {
-  .head-in { gap:14px; }
-  .head-nav > ul { gap:10px; }
-  .head-nav > ul > li > a { font-size:14.5px; padding-inline:2px; }
-  .head-nav > ul > li > .sub-toggle { width:16px; margin-left:0; }
-  .head-tel { padding-right:14px; gap:8px; }
-  .head-tel .ht-ico { width:32px; height:32px; }
-  .head-tel .ht-num { font-size:16px; }
+/* ---- Nút gọi header ---- */
+.head-tel { position:relative; isolation:isolate; display:inline-flex; align-items:center; gap:10px;
+  min-height:48px; padding:5px 18px 5px 5px; border:0; border-radius:var(--brand-radius-pill);
+  background:var(--brand-cta-hover); color:var(--brand-on-cta); text-decoration:none;
+  box-shadow:0 6px 18px var(--brand-cta-glow);
+  transition:transform .2s ease-out, box-shadow .2s ease-out, background-color .2s ease-out; }
+.head-tel::before { content:""; position:absolute; inset:0; z-index:-1; border-radius:inherit;
+  animation:ht-pulse 2.4s ease-out infinite; }
+.head-tel:hover { background:var(--brand-cta-active); transform:translateY(-2px);
+  box-shadow:0 10px 24px var(--brand-cta-glow); }
+.head-tel:active { transform:translateY(0); }
+.head-tel:focus-visible { outline:3px solid var(--brand-cta-hover); outline-offset:3px; }
+.ht-ico { flex:none; display:grid; place-items:center; width:38px; height:38px; border-radius:50%;
+  background:var(--brand-on-cta); color:var(--brand-cta-hover);
+  animation:ht-ring 2.4s ease-in-out infinite; transform-origin:50% 50%; }
+.ht-txt { display:flex; flex-direction:column; line-height:1.1; white-space:nowrap; }
+.ht-lab { font-size:11px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; opacity:.92; }
+.ht-num { font-family:var(--brand-heading); font-size:17px; font-weight:800; letter-spacing:.01em; margin-top:2px; }
+@keyframes ht-pulse {
+  0%   { box-shadow:0 0 0 0 var(--brand-cta-glow); }
+  70%  { box-shadow:0 0 0 12px var(--brand-cta-soft-0); }
+  100% { box-shadow:0 0 0 0 var(--brand-cta-soft-0); }
 }
-/* 901–1079px: đủ chỗ cho 7 mục menu nhưng không đủ cho cả nút hotline 172px
-   → chỉ còn vòng icon. Nhãn + số ẨN BẰNG CLIP chứ không display:none, để con
-   số vẫn là chữ trong HTML (bẫy "số ở header không có" — xem rule ≤767px). */
-@media (max-width:1079px) and (min-width:901px) {
-  .head-tel { padding:5px; }
-  .head-tel .ht-txt { position:absolute; width:1px; height:1px; overflow:hidden;
-        clip:rect(0 0 0 0); white-space:nowrap; }
+@keyframes ht-ring {
+  0%, 56%, 100% { transform:rotate(0); }
+  60% { transform:rotate(-16deg); } 64% { transform:rotate(14deg); }
+  68% { transform:rotate(-12deg); } 72% { transform:rotate(10deg); }
+  76% { transform:rotate(-5deg); }  80% { transform:rotate(0); }
 }
-@media (max-width:900px) {
-  .head-nav.is-open > ul > li > a { font-size:16px; }
+@media (max-width:767px) { .head-tel { display:none; } }  /* mobile đã có thanh Gọi ngay ở đáy; thiếu dòng này nút đè ☰ và tràn ngang */
+@media (prefers-reduced-motion: reduce) {
+  .head-tel::before, .ht-ico { animation:none; }
+  .head-tel, .head-tel:hover { transition:none; transform:none; }
 }
+.sub-toggle { display:inline-grid; place-items:center; min-width:24px; min-height:44px; padding:0;
+  background:none; border:0; color:var(--brand-text); cursor:pointer; }
+.sub-toggle svg { transition:transform .2s ease-out; }
+.has-sub:hover > .sub-toggle, .has-sub.is-open > .sub-toggle { color:var(--brand-accent); }
+.head-nav .sub { display:none; position:absolute; top:100%; left:-12px; z-index:70; min-width:280px;
+  flex-direction:column; gap:0; padding:8px 0; list-style:none;
+  background:var(--brand-bg); border:1px solid var(--brand-border);
+  border-radius:var(--brand-radius-md); box-shadow:var(--brand-menu-shadow); }
+.head-nav .sub-3 { top:-9px; left:100%; }
+.head-nav .sub li { display:flex; align-items:center; }
+.head-nav .sub a { flex:1; display:block; min-height:0; padding:10px 18px; white-space:nowrap;
+  font-size:var(--brand-fs-xs); font-weight:500; }
+.head-nav .sub a:hover { background:var(--brand-bg-band); }
+.head-nav .sub a[aria-current="page"] { box-shadow:inset 3px 0 0 var(--brand-accent); background:var(--brand-accent-soft); }
+.head-nav .sub .sub-toggle { margin-right:10px; }
+.head-nav .sub .sub-toggle svg { transform:rotate(-90deg); }
+.has-sub.is-open > .sub { display:flex; }
+@media (min-width:1141px) {
+  .has-sub:hover > .sub, .has-sub:focus-within > .sub { display:flex; }
+  .head-nav .nav-l1 > .has-sub.is-open > .sub-toggle svg { transform:rotate(180deg); }
+}
+@media (max-width:1199px) and (min-width:1141px) {
+  .head-nav .nav-l1 { gap:10px; }
+  .head-nav .nav-l1 > li > a { font-size:var(--brand-fs-xs); }
+}
+@media (max-width:1140px) {
+  .head-nav { display:none; }
+  .nav-toggle { display:inline-flex; align-items:center; justify-content:center; margin-left:auto;
+    min-width:48px; min-height:48px; font-size:24px; background:transparent;
+    border:1px solid var(--brand-border); border-radius:var(--brand-radius-cta);
+    color:var(--brand-accent); cursor:pointer; }
+  .head-nav.is-open { display:block; position:absolute; left:0; right:0; top:100%;
+    max-height:calc(100vh - 72px); overflow-y:auto; background:var(--brand-bg);
+    border-bottom:1px solid var(--brand-border); padding:8px var(--brand-pad-x) 16px; }
+  .head-nav.is-open ul { flex-direction:column; align-items:stretch; gap:0; }
+  .head-nav .has-sub { flex-wrap:wrap; }
+  .head-nav.is-open a { flex:1; display:block; padding:14px 0; border-bottom:1px solid var(--brand-border); }
+  .head-nav .sub-toggle { min-width:48px; min-height:48px; align-self:stretch; border-bottom:1px solid var(--brand-border); }
+  .head-nav .sub a[aria-current="page"] { padding-left:12px; }
+  .head-nav .sub, .head-nav .sub-3 { position:static; flex-basis:100%; min-width:0; box-shadow:none;
+    border:0; border-radius:0; padding:0 0 0 16px; }
+  .head-nav .sub a { white-space:normal; padding:12px 0; }
+  .head-nav .sub .sub-toggle { margin-right:0; }
+  .head-nav .sub .sub-toggle svg { transform:none; }
+  .has-sub.is-open > .sub-toggle svg { transform:rotate(180deg) !important; }
+}
+@media (prefers-reduced-motion: reduce) { .sub-toggle svg { transition:none; } }
 </style>
 </head>
 <body>
@@ -2187,59 +2195,23 @@ td a, th a { color:var(--brand-accent-hover); font-weight:600; }
     </a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mainnav"
             aria-label="Mở menu điều hướng">☰</button>
+    <!-- MENU (18/12/2026): chép ĐÚNG menu đang chạy trên baovengayvademtaybacsg.com
+         (7 mục, 3 cấp). "Báo giá" giữ href="#" như live; JS chặn nhảy đầu trang
+         và mở menu con. Mục con "Dịch vụ bảo vệ khu công nghiệp" = trang này (aria-current). -->
     <nav class="head-nav" id="mainnav" aria-label="Điều hướng chính">
-      <ul>
+      <ul class="nav-l1">
         <li><a href="https://baovengayvademtaybacsg.com/gioi-thieu/">Giới thiệu</a></li>
-        <li class="is-current" data-sub><a href="https://baovengayvademtaybacsg.com/dich-vu/">Dịch vụ</a><button class="sub-toggle" type="button" aria-expanded="false" aria-label="Mở menu con Dịch vụ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <ul class="sub-menu">
-            <li data-sub><a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-khu-cong-nghiep/" aria-current="page">Dịch vụ bảo vệ khu công nghiệp</a><button class="sub-toggle" type="button" aria-expanded="false" aria-label="Mở menu con Dịch vụ bảo vệ khu công nghiệp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-              <ul class="sub-menu">
-                <li><a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-khu-cong-nghiep/kcn-nhi-xuan/">Dịch vụ bảo vệ KCN Nhị Xuân</a></li>
-                <li><a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-khu-cong-nghiep/kcn-tan-quy/">Dịch vụ bảo vệ KCN Tân Quy</a></li>
-                <li><a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-khu-cong-nghiep/kcn-tan-thoi-hiep/">Dịch vụ bảo vệ KCN Tân Thới Hiệp</a></li>
-                <li><a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-khu-cong-nghiep/kcn-vinh-loc/">Dịch vụ bảo vệ KCN Vĩnh Lộc</a></li>
-                <li><a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-khu-cong-nghiep/kcn-hai-son/">Dịch vụ bảo vệ KCN Hải Sơn</a></li>
-                <li><a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-khu-cong-nghiep/kcn-duc-hoa/">Dịch vụ bảo vệ KCN Đức Hòa</a></li>
-              </ul>
-            </li>
-            <li><a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-kho-xuong/">Dịch vụ bảo vệ kho xưởng</a></li>
-            <li><a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-giu-xe/">Dịch vụ bảo vệ bãi giữ xe</a></li>
-            <li><a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-van-phong-cong-ty/">Dịch vụ bảo vệ văn phòng công ty</a></li>
-            <li><a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-toa-nha/">Dịch vụ bảo vệ tòa nhà</a></li>
-            <li><a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-chung-cu/">Dịch vụ bảo vệ chung cư</a></li>
-            <li><a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-nha-may-xi-nghiep/">Dịch vụ bảo vệ nhà máy xí nghiệp</a></li>
-            <li><a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-ngay-tet/">Dịch vụ bảo vệ ngày Tết</a></li>
-          </ul>
-        </li>
-        <li data-sub><a href="https://baovengayvademtaybacsg.com/blog/cong-ty-bao-ve/">Công ty bảo vệ</a><button class="sub-toggle" type="button" aria-expanded="false" aria-label="Mở menu con Công ty bảo vệ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <ul class="sub-menu">
-            <li><a href="https://baovengayvademtaybacsg.com/blog/cong-ty-dich-vu-bao-ve-tphcm/">Công ty dịch vụ bảo vệ TP.HCM</a></li>
-            <li><a href="https://baovengayvademtaybacsg.com/blog/cong-ty-bao-ve-hoc-mon/">Công ty bảo vệ Hóc Môn</a></li>
-            <li><a href="https://baovengayvademtaybacsg.com/blog/cong-ty-bao-ve-quan-12/">Công ty bảo vệ quận 12</a></li>
-            <li><a href="https://baovengayvademtaybacsg.com/blog/cong-ty-bao-ve-cu-chi/">Công ty bảo vệ Củ Chi</a></li>
-            <li><a href="https://baovengayvademtaybacsg.com/blog/cong-ty-bao-ve-o-tay-ninh/">Công ty bảo vệ Tây Ninh</a></li>
-            <li><a href="https://baovengayvademtaybacsg.com/blog/cong-ty-bao-ve-long-an/">Công ty bảo vệ Long An</a></li>
-            <li><a href="https://baovengayvademtaybacsg.com/blog/cong-ty-bao-ve-duc-hoa/">Công ty bảo vệ Đức Hoà</a></li>
-          </ul>
-        </li>
-        <li data-sub><a href="https://baovengayvademtaybacsg.com/gia-dich-vu-bao-ve/">Báo giá</a><button class="sub-toggle" type="button" aria-expanded="false" aria-label="Mở menu con Báo giá"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <ul class="sub-menu">
-            <li><a href="https://baovengayvademtaybacsg.com/gia-dich-vu-bao-ve/">Báo giá dịch vụ bảo vệ</a></li>
-            <li><a href="https://baovengayvademtaybacsg.com/blog/bang-gia-dich-vu-bao-ve-giu-xe/">Bảng giá thuê bảo vệ giữ xe</a></li>
-          </ul>
-        </li>
-        <li data-sub><a href="https://baovengayvademtaybacsg.com/blog/">Blog</a><button class="sub-toggle" type="button" aria-expanded="false" aria-label="Mở menu con Blog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <ul class="sub-menu">
-            <li><a href="https://baovengayvademtaybacsg.com/blog/nghiep-vu-bao-ve/">Nghiệp vụ bảo vệ</a></li>
-            <li><a href="https://baovengayvademtaybacsg.com/blog/ky-thuat-cuu-ho-cuu-nan/">Kỹ thuật cứu hộ cứu nạn</a></li>
-            <li><a href="https://baovengayvademtaybacsg.com/blog/danh-ba-cong-an/">Danh bạ công an</a></li>
-          </ul>
-        </li>
+        <li class="has-sub"><a href="https://baovengayvademtaybacsg.com/dich-vu/">Dịch vụ</a><button class="sub-toggle" type="button" aria-expanded="false" aria-controls="sub-dv" aria-label="Mở menu con Dịch vụ"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button><ul class="sub" id="sub-dv"><li class="has-sub"><a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-khu-cong-nghiep/" aria-current="page">Dịch vụ bảo vệ khu công nghiệp</a><button class="sub-toggle" type="button" aria-expanded="false" aria-controls="sub-kcn" aria-label="Mở menu con Dịch vụ bảo vệ khu công nghiệp"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button><ul class="sub sub-3" id="sub-kcn"><li><a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-khu-cong-nghiep/kcn-nhi-xuan/">Dịch vụ bảo vệ KCN Nhị Xuân</a></li><li><a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-khu-cong-nghiep/kcn-tan-quy/">Dịch vụ bảo vệ KCN Tân Quy</a></li><li><a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-khu-cong-nghiep/kcn-tan-thoi-hiep/">Dịch vụ bảo vệ KCN Tân Thới Hiệp</a></li><li><a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-khu-cong-nghiep/kcn-vinh-loc/">Dịch vụ bảo vệ KCN Vĩnh Lộc</a></li><li><a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-khu-cong-nghiep/kcn-hai-son/">Dịch vụ bảo vệ KCN Hải Sơn</a></li><li><a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-khu-cong-nghiep/kcn-duc-hoa/">Dịch vụ bảo vệ KCN Đức Hòa</a></li></ul></li><li><a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-kho-xuong/">Dịch vụ bảo vệ kho xưởng</a></li><li><a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-giu-xe/">Dịch vụ bảo vệ bãi giữ xe</a></li><li><a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-van-phong-cong-ty/">Dịch vụ bảo vệ văn phòng công ty</a></li><li><a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-toa-nha/">Dịch vụ bảo vệ tòa nhà</a></li><li><a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-chung-cu/">Dịch vụ bảo vệ chung cư</a></li><li><a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-nha-may-xi-nghiep/">Dịch vụ bảo vệ nhà máy xí nghiệp</a></li><li><a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-ngay-tet/">Dịch vụ bảo vệ ngày Tết</a></li></ul></li>
+        <li class="has-sub"><a href="https://baovengayvademtaybacsg.com/blog/cong-ty-bao-ve/">Công ty bảo vệ</a><button class="sub-toggle" type="button" aria-expanded="false" aria-controls="sub-ctbv" aria-label="Mở menu con Công ty bảo vệ"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button><ul class="sub" id="sub-ctbv"><li><a href="https://baovengayvademtaybacsg.com/blog/cong-ty-dich-vu-bao-ve-tphcm/">Công ty dịch vụ bảo vệ TP.HCM</a></li><li><a href="https://baovengayvademtaybacsg.com/blog/cong-ty-bao-ve-hoc-mon/">Công ty bảo vệ Hóc Môn</a></li><li><a href="https://baovengayvademtaybacsg.com/blog/cong-ty-bao-ve-quan-12/">Công ty bảo vệ quận 12</a></li><li><a href="https://baovengayvademtaybacsg.com/blog/cong-ty-bao-ve-cu-chi/">Công ty bảo vệ Củ Chi</a></li><li><a href="https://baovengayvademtaybacsg.com/blog/cong-ty-bao-ve-o-tay-ninh/">Công ty bảo vệ Tây Ninh</a></li><li><a href="https://baovengayvademtaybacsg.com/blog/cong-ty-bao-ve-long-an/">Công ty bảo vệ Long An</a></li><li><a href="https://baovengayvademtaybacsg.com/blog/cong-ty-bao-ve-duc-hoa/">Công ty bảo vệ Đức Hoà</a></li></ul></li>
+        <li class="has-sub"><a href="#">Báo giá</a><button class="sub-toggle" type="button" aria-expanded="false" aria-controls="sub-bg" aria-label="Mở menu con Báo giá"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button><ul class="sub" id="sub-bg"><li><a href="https://baovengayvademtaybacsg.com/gia-dich-vu-bao-ve/">Báo giá dịch vụ bảo vệ</a></li><li><a href="https://baovengayvademtaybacsg.com/blog/bang-gia-dich-vu-bao-ve-giu-xe/">Bảng giá thuê bảo vệ giữ xe</a></li></ul></li>
+        <li class="has-sub"><a href="https://baovengayvademtaybacsg.com/blog/">Blog</a><button class="sub-toggle" type="button" aria-expanded="false" aria-controls="sub-blog" aria-label="Mở menu con Blog"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button><ul class="sub" id="sub-blog"><li><a href="https://baovengayvademtaybacsg.com/blog/nghiep-vu-bao-ve/">Nghiệp vụ bảo vệ</a></li><li><a href="https://baovengayvademtaybacsg.com/blog/ky-thuat-cuu-ho-cuu-nan/">Kỹ thuật cứu hộ cứu nạn</a></li><li><a href="https://baovengayvademtaybacsg.com/blog/danh-ba-cong-an/">Danh bạ công an</a></li></ul></li>
         <li><a href="https://baovengayvademtaybacsg.com/tuyen-dung/">Tuyển dụng</a></li>
         <li><a href="https://baovengayvademtaybacsg.com/lien-he/">Liên hệ</a></li>
       </ul>
     </nav>
-    <a class="head-tel" href="tel:0931638768" aria-label="Gọi hotline tư vấn 0931 638 768"><span class="ht-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3h3l1.5 4-2 1.5a12 12 0 0 0 5.5 5.5L16 12l4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4 6.2 2 2 0 0 1 6 4Z"/><path d="M15 4.5a5 5 0 0 1 4 4"/><path d="M14.5 1.8a8 8 0 0 1 6.7 6.7"/></svg></span><span class="ht-txt"><span class="ht-lbl">Hotline tư vấn</span><span class="ht-num">0931 638 768</span></span></a>
+    <!-- Nút gọi header (18/12, user: "đẹp, nổi bật, có hiệu ứng"): nền đỏ đặc + icon
+         chuông rung + sóng lan. Tắt hết chuyển động khi prefers-reduced-motion. -->
+    <a class="head-tel" href="tel:0931638768" aria-label="Gọi hotline 0931 638 768"><span class="ht-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M6.5 3h3l1.5 4-2 1.5a12 12 0 0 0 5.5 5.5L16 12l4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4 6.2 2 2 0 0 1 6 4Z"/><path d="M15 4.5a5 5 0 0 1 4 4"/><path d="M14.5 1.8a8 8 0 0 1 6.7 6.7"/></svg></span><span class="ht-txt"><span class="ht-lab">Hotline tư vấn</span><span class="ht-num">0931 638 768</span></span></a>
   </div>
 </header>
 
@@ -3655,15 +3627,6 @@ td a, th a { color:var(--brand-accent-hover); font-weight:600; }
     });
   }
 
-  /* ---- Menu con: nút ▾ mở/đóng (chạm trên mobile, bàn phím trên desktop) ---- */
-  document.querySelectorAll('.head-nav .sub-toggle').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var li = btn.parentElement;
-      var open = li.classList.toggle('sub-open');
-      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
-  });
-
   /* ---- Dải trust: hiệu ứng chạy số -------------------------------------
      Giá trị CUỐI đã nằm sẵn trong HTML, JS chỉ đếm khi dải lọt vào tầm nhìn.
      Nhờ vậy máy tìm kiếm và trình đọc màn hình luôn thấy số thật, kể cả khi
@@ -4107,5 +4070,46 @@ td a, th a { color:var(--brand-accent-hover); font-weight:600; }
        luôn hiện nút "Nhận báo giá" -> hành động vẫn sẵn sàng mọi lúc.
      ===================================================================== -->
 
+<script>
+/* MENU 3 CẤP — nút mũi tên mở/đóng menu con; Esc hoặc bấm ra ngoài thì đóng.
+   "Báo giá" (href="#" như live) bấm vào chỉ mở menu con, không nhảy đầu trang. */
+(function () {
+  var nav = document.getElementById('mainnav');
+  if (!nav) return;
+  function dat(li, mo) {
+    li.classList.toggle('is-open', mo);
+    var b = li.querySelector(':scope > .sub-toggle');
+    if (b) b.setAttribute('aria-expanded', mo ? 'true' : 'false');
+    if (!mo) Array.prototype.forEach.call(li.querySelectorAll('.has-sub.is-open'), function (c) { dat(c, false); });
+  }
+  function dongAnhEm(li) {
+    Array.prototype.forEach.call(li.parentElement.children, function (x) {
+      if (x !== li && x.classList.contains('is-open')) dat(x, false);
+    });
+  }
+  Array.prototype.forEach.call(nav.querySelectorAll('.has-sub'), function (li) {
+    var b = li.querySelector(':scope > .sub-toggle');
+    var a = li.querySelector(':scope > a');
+    function bat(e) {
+      if (e) e.preventDefault();
+      var mo = !li.classList.contains('is-open');
+      if (mo) dongAnhEm(li);
+      dat(li, mo);
+    }
+    if (b) b.addEventListener('click', function () { bat(); });
+    if (a && a.getAttribute('href') === '#') a.addEventListener('click', bat);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    var mo = nav.querySelector('.has-sub.is-open');
+    Array.prototype.forEach.call(nav.querySelectorAll('.nav-l1 > .has-sub.is-open'), function (li) { dat(li, false); });
+    if (mo) { var b = mo.querySelector(':scope > .sub-toggle'); if (b) b.focus(); }
+  });
+  document.addEventListener('click', function (e) {
+    if (nav.contains(e.target)) return;
+    Array.prototype.forEach.call(nav.querySelectorAll('.nav-l1 > .has-sub.is-open'), function (li) { dat(li, false); });
+  });
+})();
+</script>
 </body>
 </html>
