@@ -1885,6 +1885,13 @@ caption.vh { height:0; padding:0; margin:0; border:0; overflow:hidden; clip-path
   #nhiem-vu .dc-panel[hidden] { display:none; }
   #nhiem-vu .dc-body { padding:0; }
 }
+
+/* OUTRO-NOBAR (22/12): khung tóm tắt/ghi chú không còn vạch xanh bên trái */
+main .sec-outro { border-left:0 !important; }
+
+/* REL-TITLE (22/12): tiêu đề khối Tham khảo là <p>, kiểu chữ = H2 các khối khác */
+#lien-quan .rel-title { margin:0 0 12px; font-family:var(--brand-heading); font-size:var(--brand-fs-h2); font-weight:700;
+  line-height:1.25; color:var(--brand-accent); text-transform:uppercase; text-align:center; }
 </style>
 </head>
 <body>
@@ -2525,87 +2532,6 @@ caption.vh { height:0; padding:0; margin:0; border:0; overflow:hidden; clip-path
   </section>
 </article>
 
-  <aside class="rel" id="lien-quan" aria-labelledby="rel-h">
-    <div class="wrap">
-      <!-- CHANGE #70 (17/09) — đổi chữ heading theo yêu cầu khách.
-           Cũ (chữ live): "Tham khảo các dịch vụ bảo vệ uy tín". -->
-      <h2 id="rel-h">Tham khảo các dịch vụ bảo vệ khác</h2>
-      <!-- CHANGE #81 (17/09) — thêm gạch xanh dưới H2 cho đồng bộ với các H2 khác. -->
-      <div class="accent-line" aria-hidden="true"></div>
-      <!-- CHANGE #40 (05/09) — đoạn context dưới heading. ⚠ CHỮ MỚI, live không có.
-           alt="" cho ảnh là CỐ Ý: ảnh nằm trong link đã có chữ tiêu đề + mô tả
-           ngay bên cạnh, để alt lặp lại tên dịch vụ thì trình đọc màn hình đọc
-           tên đó hai lần cho cùng một link. -->
-      <p class="rel-ctx">Nhà máy trong khu công nghiệp thường đi kèm kho xưởng, bãi xe và khối văn phòng — mỗi mục tiêu có yêu cầu nghiệp vụ riêng. Dưới đây là các dịch vụ cùng hệ thống, tham khảo thêm nếu mục tiêu cần bảo vệ của bạn không chỉ là nhà máy.</p>
-
-      <ul class="rel-track" tabindex="0" aria-label="Dịch vụ liên quan — cuộn ngang để xem thêm">
-        <li class="rel-card">
-          <a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-kho-xuong/">
-            <img src="https://baovengayvademtaybacsg.com/wp-content/uploads/2025/11/cong-ty-dich-vu-bao-ve-kho-xuong.jpg" alt="" loading="lazy" width="800" height="500">
-            <span class="rc-body">
-              <span class="rc-title">Dịch vụ bảo vệ kho xưởng</span>
-              <span class="rc-desc">Bảo vệ tài sản, giám sát hàng hoá ra vào nhà xưởng chặt chẽ 24/7.</span>
-            </span>
-          </a>
-        </li>
-        <li class="rel-card">
-          <a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-giu-xe/">
-            <img src="https://baovengayvademtaybacsg.com/wp-content/uploads/2025/03/dich-vu-bao-ve-giu-xe.jpg" alt="" loading="lazy" width="800" height="500">
-            <span class="rc-body">
-              <span class="rc-title">Dịch vụ bảo vệ bãi giữ xe</span>
-              <span class="rc-desc">Trông giữ xe máy, xe điện và ô tô 24/7 với đội ngũ cùng trang thiết bị chuyên dụng.</span>
-            </span>
-          </a>
-        </li>
-        <li class="rel-card">
-          <a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-van-phong-cong-ty/">
-            <img src="https://baovengayvademtaybacsg.com/wp-content/uploads/2025/03/dich-vu-bao-ve-van-phong-cong-ty.jpg" alt="" loading="lazy" width="800" height="500">
-            <span class="rc-body">
-              <span class="rc-title">Dịch vụ bảo vệ văn phòng công ty</span>
-              <span class="rc-desc">Kiểm soát ra vào, giữ trật tự và bảo vệ tài sản cho khối văn phòng.</span>
-            </span>
-          </a>
-        </li>
-        <li class="rel-card">
-          <a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-toa-nha/">
-            <img src="https://baovengayvademtaybacsg.com/wp-content/uploads/2025/09/word-image-10739-1.png" alt="" loading="lazy" width="800" height="500">
-            <span class="rc-body">
-              <span class="rc-title">Dịch vụ bảo vệ toà nhà</span>
-              <span class="rc-desc">Giải pháp an ninh 24/7 cho toà nhà văn phòng và trung tâm thương mại.</span>
-            </span>
-          </a>
-        </li>
-        <li class="rel-card">
-          <a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-chung-cu/">
-            <img src="https://baovengayvademtaybacsg.com/wp-content/uploads/2025/09/word-image-10745-1.png" alt="" loading="lazy" width="800" height="500">
-            <span class="rc-body">
-              <span class="rc-title">Dịch vụ bảo vệ chung cư</span>
-              <span class="rc-desc">Đội ngũ được đào tạo bài bản, giữ an ninh và môi trường sống an toàn cho cư dân.</span>
-            </span>
-          </a>
-        </li>
-        <li class="rel-card">
-          <a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-ngay-tet/">
-            <img src="https://baovengayvademtaybacsg.com/wp-content/uploads/2025/12/dich-vu-bao-ve-ngay-tet-1.jpg" alt="" loading="lazy" width="800" height="500">
-            <span class="rc-body">
-              <span class="rc-title">Dịch vụ bảo vệ ngày Tết</span>
-              <span class="rc-desc">Trực Tết cho nhà máy, cửa hàng và văn phòng: giám sát, tuần tra xuyên kỳ nghỉ.</span>
-            </span>
-          </a>
-        </li>
-      </ul>
-
-      <div class="rel-nav">
-        <button class="rel-prev" type="button" aria-label="Xem các dịch vụ trước đó">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
-        </button>
-        <button class="rel-next" type="button" aria-label="Xem các dịch vụ tiếp theo">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-        </button>
-        <div class="rel-bar" aria-hidden="true"><span class="rel-bar-fill"></span></div>
-      </div>
-    </div>
-  </aside>
 
   <aside id="dang-ky" class="quote" aria-labelledby="t-dang-ky">
     <div class="wrap">
@@ -2696,6 +2622,87 @@ caption.vh { height:0; padding:0; margin:0; border:0; overflow:hidden; clip-path
             </div>
           </form>
         </div>
+      </div>
+    </div>
+  </aside>
+  <aside class="rel" id="lien-quan" aria-labelledby="rel-h">
+    <div class="wrap">
+      <!-- CHANGE #70 (17/09) — đổi chữ heading theo yêu cầu khách.
+           Cũ (chữ live): "Tham khảo các dịch vụ bảo vệ uy tín". -->
+      <p class="rel-title" id="rel-h">Tham khảo các dịch vụ bảo vệ khác</p>
+      <!-- CHANGE #81 (17/09) — thêm gạch xanh dưới H2 cho đồng bộ với các H2 khác. -->
+      <div class="accent-line" aria-hidden="true"></div>
+      <!-- CHANGE #40 (05/09) — đoạn context dưới heading. ⚠ CHỮ MỚI, live không có.
+           alt="" cho ảnh là CỐ Ý: ảnh nằm trong link đã có chữ tiêu đề + mô tả
+           ngay bên cạnh, để alt lặp lại tên dịch vụ thì trình đọc màn hình đọc
+           tên đó hai lần cho cùng một link. -->
+      <p class="rel-ctx">Nhà máy trong khu công nghiệp thường đi kèm kho xưởng, bãi xe và khối văn phòng — mỗi mục tiêu có yêu cầu nghiệp vụ riêng. Dưới đây là các dịch vụ cùng hệ thống, tham khảo thêm nếu mục tiêu cần bảo vệ của bạn không chỉ là nhà máy.</p>
+
+      <ul class="rel-track" tabindex="0" aria-label="Dịch vụ liên quan — cuộn ngang để xem thêm">
+        <li class="rel-card">
+          <a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-kho-xuong/">
+            <img src="https://baovengayvademtaybacsg.com/wp-content/uploads/2025/11/cong-ty-dich-vu-bao-ve-kho-xuong.jpg" alt="" loading="lazy" width="800" height="500">
+            <span class="rc-body">
+              <span class="rc-title">Dịch vụ bảo vệ kho xưởng</span>
+              <span class="rc-desc">Bảo vệ tài sản, giám sát hàng hoá ra vào nhà xưởng chặt chẽ 24/7.</span>
+            </span>
+          </a>
+        </li>
+        <li class="rel-card">
+          <a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-giu-xe/">
+            <img src="https://baovengayvademtaybacsg.com/wp-content/uploads/2025/03/dich-vu-bao-ve-giu-xe.jpg" alt="" loading="lazy" width="800" height="500">
+            <span class="rc-body">
+              <span class="rc-title">Dịch vụ bảo vệ bãi giữ xe</span>
+              <span class="rc-desc">Trông giữ xe máy, xe điện và ô tô 24/7 với đội ngũ cùng trang thiết bị chuyên dụng.</span>
+            </span>
+          </a>
+        </li>
+        <li class="rel-card">
+          <a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-van-phong-cong-ty/">
+            <img src="https://baovengayvademtaybacsg.com/wp-content/uploads/2025/03/dich-vu-bao-ve-van-phong-cong-ty.jpg" alt="" loading="lazy" width="800" height="500">
+            <span class="rc-body">
+              <span class="rc-title">Dịch vụ bảo vệ văn phòng công ty</span>
+              <span class="rc-desc">Kiểm soát ra vào, giữ trật tự và bảo vệ tài sản cho khối văn phòng.</span>
+            </span>
+          </a>
+        </li>
+        <li class="rel-card">
+          <a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-toa-nha/">
+            <img src="https://baovengayvademtaybacsg.com/wp-content/uploads/2025/09/word-image-10739-1.png" alt="" loading="lazy" width="800" height="500">
+            <span class="rc-body">
+              <span class="rc-title">Dịch vụ bảo vệ toà nhà</span>
+              <span class="rc-desc">Giải pháp an ninh 24/7 cho toà nhà văn phòng và trung tâm thương mại.</span>
+            </span>
+          </a>
+        </li>
+        <li class="rel-card">
+          <a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-chung-cu/">
+            <img src="https://baovengayvademtaybacsg.com/wp-content/uploads/2025/09/word-image-10745-1.png" alt="" loading="lazy" width="800" height="500">
+            <span class="rc-body">
+              <span class="rc-title">Dịch vụ bảo vệ chung cư</span>
+              <span class="rc-desc">Đội ngũ được đào tạo bài bản, giữ an ninh và môi trường sống an toàn cho cư dân.</span>
+            </span>
+          </a>
+        </li>
+        <li class="rel-card">
+          <a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-ngay-tet/">
+            <img src="https://baovengayvademtaybacsg.com/wp-content/uploads/2025/12/dich-vu-bao-ve-ngay-tet-1.jpg" alt="" loading="lazy" width="800" height="500">
+            <span class="rc-body">
+              <span class="rc-title">Dịch vụ bảo vệ ngày Tết</span>
+              <span class="rc-desc">Trực Tết cho nhà máy, cửa hàng và văn phòng: giám sát, tuần tra xuyên kỳ nghỉ.</span>
+            </span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="rel-nav">
+        <button class="rel-prev" type="button" aria-label="Xem các dịch vụ trước đó">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <button class="rel-next" type="button" aria-label="Xem các dịch vụ tiếp theo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+        <div class="rel-bar" aria-hidden="true"><span class="rel-bar-fill"></span></div>
       </div>
     </div>
   </aside>
