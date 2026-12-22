@@ -1916,6 +1916,26 @@ main .sec-outro { border-left:0 !important; }
 @media (prefers-reduced-motion: reduce) {
   #nhiem-vu .nv-list .duty-card, #nhiem-vu .nv-list .dc-chev, #nhiem-vu .nv-list .dc-head::before { transition:none; }
 }
+
+/* NV-COLOR (22/12): chỉ màu — token có sẵn của trang (hero light, navy, tick xanh lá USP) */
+#nhiem-vu .nv-list .dc-title { color:var(--brand-dark); }
+#nhiem-vu .nv-list .duty-card.is-open .dc-title { color:var(--brand-dark); }
+#nhiem-vu .nv-list .dc-desc { color:var(--brand-text); }
+#nhiem-vu .nv-list .duty-card:hover .dc-bar { background:var(--brand-bg-band); }
+#nhiem-vu .nv-list .duty-card.is-open .dc-bar { background:var(--brand-hm-hero-light); border-bottom:1px solid var(--brand-accent-line); }
+#nhiem-vu .nv-list .duty-card.is-open .dc-chev { background:var(--brand-bg); border-color:var(--brand-accent-line); }
+#nhiem-vu .nv-list .dc-panel { padding-top:22px; }
+#nhiem-vu .nv-list .dc-body > ul { margin-top:0; padding-top:0; border-top:0; }
+#nhiem-vu .nv-list .dc-body > ul > li { padding-left:32px; color:var(--brand-text); }
+#nhiem-vu .nv-list .dc-body > ul > li::before { left:0; top:.2em; width:20px; height:20px; border-radius:50%;
+  background:var(--brand-hm-check); }
+#nhiem-vu .nv-list .dc-body > ul > li::after { content:""; position:absolute; left:5px; top:calc(.2em + 6px); width:10px; height:6px;
+  border-left:2.2px solid var(--brand-bg); border-bottom:2.2px solid var(--brand-bg); transform:rotate(-45deg); }
+@media (min-width:901px) { #nhiem-vu .nv-list .dc-media { margin-top:0; } }
+#nhiem-vu .nv-list .dc-media img { border-radius:12px; }
+#nhiem-vu .nv-list .duty-cta { background:var(--brand-dark); }
+#nhiem-vu .nv-list .duty-cta > p { color:var(--brand-bg); font-weight:600; }
+#nhiem-vu .nv-list .duty-cta .nv-tel { box-shadow:none; }
 </style>
 </head>
 <body>
