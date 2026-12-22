@@ -1863,29 +1863,6 @@ caption.vh { height:0; padding:0; margin:0; border:0; overflow:hidden; clip-path
   #kcn-da-trien-khai .rel-card a:hover img, #lien-quan .rel-card a:hover img { transform:none; }
 }
 
-/* NV-TABS (22/12): desktop = tab dọc (tiêu đề trái, nội dung phải); ≤900px giữ accordion */
-#nhiem-vu .nv-tabs { counter-reset:nv; }
-#nhiem-vu .duty-card { counter-increment:none; }
-#nhiem-vu .dc-title { counter-increment:nv; }
-#nhiem-vu .dc-body > .dc-desc { margin:0 0 14px; }
-@media (min-width:901px) {
-  #nhiem-vu .nv-tabs { display:grid; grid-template-columns:minmax(0,340px) minmax(0,1fr); grid-template-rows:repeat(5,auto) 1fr;
-    column-gap:48px; row-gap:6px; align-items:start; }
-  #nhiem-vu .duty-card, #nhiem-vu .dc-bar { display:contents; }
-  #nhiem-vu .dc-title { grid-column:1; }
-  #nhiem-vu .duty-card:nth-of-type(1) .dc-title { grid-row:1; } #nhiem-vu .duty-card:nth-of-type(2) .dc-title { grid-row:2; }
-  #nhiem-vu .duty-card:nth-of-type(3) .dc-title { grid-row:3; } #nhiem-vu .duty-card:nth-of-type(4) .dc-title { grid-row:4; }
-  #nhiem-vu .duty-card:nth-of-type(5) .dc-title { grid-row:5; }
-  #nhiem-vu .dc-head { padding:16px 20px; border-radius:12px; transition:background-color .2s ease; }
-  #nhiem-vu .dc-head:hover { background:var(--brand-bg); }
-  #nhiem-vu .duty-card.is-open .dc-head { background:var(--brand-accent-soft); }
-  #nhiem-vu .dc-chev { display:none; }
-  #nhiem-vu .dc-panel { grid-column:2; grid-row:1 / 7; padding:22px 26px; background:var(--brand-bg);
-    border:1px solid var(--brand-border); border-radius:var(--brand-radius-lg); }
-  #nhiem-vu .dc-panel[hidden] { display:none; }
-  #nhiem-vu .dc-body { padding:0; }
-}
-
 /* OUTRO-NOBAR (22/12): khung tóm tắt/ghi chú không còn vạch xanh bên trái */
 main .sec-outro { border-left:0 !important; }
 
@@ -1896,6 +1873,49 @@ main .sec-outro { border-left:0 !important; }
 /* TOC-CENTER (22/12) */
 .toc ol > li:first-child { margin-left:auto; }
 .toc ol > li:last-child { margin-right:auto; }
+
+/* NV-CARD (22/12): accordion 5 thẻ — số trong vòng tròn, thẻ mở viền xanh + bóng, chi tiết 2 cột (desktop) */
+#nhiem-vu .nv-list { display:grid; gap:14px; counter-reset:nv; }
+#nhiem-vu .nv-list .duty-card { margin:0; counter-increment:nv; background:var(--brand-bg); border:1px solid var(--brand-border);
+  border-radius:16px; overflow:hidden; transition:border-color .25s ease, box-shadow .25s ease; }
+#nhiem-vu .nv-list .duty-card:hover { border-color:var(--brand-accent-line); box-shadow:0 8px 24px rgba(3,34,75,.07); }
+#nhiem-vu .nv-list .duty-card.is-open { border-color:var(--brand-accent-line); box-shadow:0 16px 40px rgba(3,34,75,.10); }
+#nhiem-vu .nv-list .dc-title { counter-increment:none; font-size:18px; font-weight:700; line-height:1.4; color:var(--brand-text); }
+#nhiem-vu .nv-list .duty-card.is-open .dc-title { color:var(--brand-accent-hover); }
+#nhiem-vu .nv-list .dc-bar, #nhiem-vu .nv-list .duty-card.is-open .dc-bar { padding:20px 24px; background:var(--brand-bg); border-radius:0; }
+#nhiem-vu .nv-list .dc-head { grid-template-columns:auto minmax(0,1fr) auto; gap:16px; align-items:center; }
+#nhiem-vu .nv-list .dc-head > span:first-child::before { content:none; }
+#nhiem-vu .nv-list .dc-head::before { content:counter(nv); display:grid; place-items:center; width:40px; height:40px; border-radius:50%;
+  background:var(--brand-accent-soft); color:var(--brand-accent); font-size:16px; font-weight:700; transition:background-color .25s ease, color .25s ease; }
+#nhiem-vu .nv-list .duty-card.is-open .dc-head::before { background:var(--brand-accent); color:var(--brand-on-accent, #fff); }
+#nhiem-vu .nv-list .dc-chev { display:grid; place-items:center; width:36px; height:36px; border-radius:50%;
+  border:1px solid var(--brand-border); color:var(--brand-accent); transition:transform .25s ease, background-color .25s ease, border-color .25s ease; }
+#nhiem-vu .nv-list .duty-card:hover .dc-chev { border-color:var(--brand-accent-line); }
+#nhiem-vu .nv-list .duty-card.is-open .dc-chev { transform:rotate(180deg); background:var(--brand-accent-soft); border-color:transparent; }
+#nhiem-vu .nv-list .dc-desc { margin:8px 52px 0 56px; color:var(--brand-muted); font-size:15px; line-height:1.65; }
+#nhiem-vu .nv-list .dc-panel { padding:0 24px 24px 80px; border-top:0; }
+#nhiem-vu .nv-list .dc-body > ul { margin:4px 0 0; padding-top:18px; border-top:1px solid var(--brand-border); }
+#nhiem-vu .nv-list .duty-cta { margin-top:20px; padding:14px 14px 14px 20px; border:0; border-radius:12px; background:var(--brand-bg-band); }
+@media (min-width:901px) {
+  #nhiem-vu .nv-list .dc-body { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,380px); column-gap:32px;
+    grid-template-areas:"list media" "cta cta"; align-items:start; }
+  #nhiem-vu .nv-list .dc-body > ul { grid-area:list; }
+  #nhiem-vu .nv-list .dc-media { grid-area:media; max-width:none; margin-top:22px; }
+  #nhiem-vu .nv-list .duty-cta { grid-area:cta; }
+  #nhiem-vu .nv-list .dc-media .img-todo, #nhiem-vu .nv-list .dc-media img { aspect-ratio:4/3; }
+}
+@media (max-width:767px) {
+  #nhiem-vu .nv-list .dc-bar, #nhiem-vu .nv-list .duty-card.is-open .dc-bar { padding:16px; }
+  #nhiem-vu .nv-list .dc-head { gap:12px; }
+  #nhiem-vu .nv-list .dc-head::before { width:34px; height:34px; font-size:15px; }
+  #nhiem-vu .nv-list .dc-title { font-size:17px; }
+  #nhiem-vu .nv-list .dc-desc { margin:10px 0 0; }
+  #nhiem-vu .nv-list .dc-panel { padding:0 16px 18px; }
+  #nhiem-vu .nv-list .duty-cta { padding:14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #nhiem-vu .nv-list .duty-card, #nhiem-vu .nv-list .dc-chev, #nhiem-vu .nv-list .dc-head::before { transition:none; }
+}
 </style>
 </head>
 <body>
@@ -2173,7 +2193,7 @@ main .sec-outro { border-left:0 !important; }
         <p>Nhân viên bảo vệ khu công nghiệp đóng vai trò quan trọng trong việc duy trì an ninh, trật tự và bảo vệ tài sản cho khu công nghiệp. Dưới đây là những nhiệm vụ chính:</p>
       </div>
 
-      <div class="nv-tabs">
+      <div class="nv-list">
       <!-- ENTITY CARD 1/5 -->
       <article class="duty-card is-open" aria-labelledby="nv-cong-chinh">
         <div class="dc-bar">
@@ -2184,10 +2204,10 @@ main .sec-outro { border-left:0 !important; }
               <span class="dc-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
             </button>
           </h3>
+          <p class="dc-desc">Cổng chính là nơi đầu tiên và cũng là tuyến kiểm soát quan trọng nhất trong toàn bộ khu công nghiệp. Tại đây, nhân viên bảo vệ phải luôn duy trì sự tập trung cao độ, đảm bảo mọi hoạt động ra vào được kiểm soát chặt chẽ, đúng quy trình và an toàn tuyệt đối.</p>
         </div>
         <div class="dc-panel" id="dp-0" role="region" aria-labelledby="db-0">
           <div class="dc-body">
-            <p class="dc-desc">Cổng chính là nơi đầu tiên và cũng là tuyến kiểm soát quan trọng nhất trong toàn bộ khu công nghiệp. Tại đây, nhân viên bảo vệ phải luôn duy trì sự tập trung cao độ, đảm bảo mọi hoạt động ra vào được kiểm soát chặt chẽ, đúng quy trình và an toàn tuyệt đối.</p>
             <ul>
             <li>Ghi chép biển số, giờ ra vào khu công nghiệp của xe tải, container. Yêu cầu lái xe mở cabin, thùng xe để kiểm tra nhằm ngăn chặn việc giấu hàng hóa trái phép khi ra khỏi nhà máy.</li>
             <li>Thực hiện kiểm tra kỹ chứng từ xuất nhập hàng, đối chiếu với hàng hóa thực tế, đảm bảo không có tài sản bị tuồn ra ngoài trái phép.</li>
@@ -2226,10 +2246,10 @@ main .sec-outro { border-left:0 !important; }
               <span class="dc-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
             </button>
           </h3>
+          <p class="dc-desc">Diện tích rộng cùng nhiều góc khuất khiến khu công nghiệp không thể chỉ trông vào các chốt cố định. Tổ tuần tra di chuyển theo lộ trình định sẵn để phát hiện sớm dấu hiệu bất thường ở hàng rào, nhà xưởng và kho bãi, kể cả sau giờ hành chính khi công nhân đã tan ca.</p>
         </div>
         <div class="dc-panel" id="dp-1" role="region" aria-labelledby="db-1" hidden>
           <div class="dc-body">
-            <p class="dc-desc">Diện tích rộng cùng nhiều góc khuất khiến khu công nghiệp không thể chỉ trông vào các chốt cố định. Tổ tuần tra di chuyển theo lộ trình định sẵn để phát hiện sớm dấu hiệu bất thường ở hàng rào, nhà xưởng và kho bãi, kể cả sau giờ hành chính khi công nhân đã tan ca.</p>
             <ul>
             <li>Tuần tra theo lộ trình định sẵn, quan sát chặt chẽ tình hình an ninh toàn bộ khu công nghiệp, đặc biệt là hàng rào, góc khuất, khu vực vắng người.</li>
             <li>Kiểm tra hệ thống cửa, niêm phong, ổ khóa tại nhà xưởng, kho bãi, văn phòng.</li>
@@ -2259,10 +2279,10 @@ main .sec-outro { border-left:0 !important; }
               <span class="dc-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
             </button>
           </h3>
+          <p class="dc-desc">Khu vực xuất nhập hàng là nơi tài sản rời khỏi phạm vi kiểm soát của nhà máy, nên cũng là điểm dễ phát sinh thất thoát nhất. Nhân viên bảo vệ giám sát trực tiếp quá trình giao nhận, đối chiếu chứng từ với hàng hóa thực tế và niêm phong phương tiện trước khi rời kho.</p>
         </div>
         <div class="dc-panel" id="dp-2" role="region" aria-labelledby="db-2" hidden>
           <div class="dc-body">
-            <p class="dc-desc">Khu vực xuất nhập hàng là nơi tài sản rời khỏi phạm vi kiểm soát của nhà máy, nên cũng là điểm dễ phát sinh thất thoát nhất. Nhân viên bảo vệ giám sát trực tiếp quá trình giao nhận, đối chiếu chứng từ với hàng hóa thực tế và niêm phong phương tiện trước khi rời kho.</p>
             <ul>
             <li>Trực tiếp giám sát quá trình xuất nhập hàng, kiểm đếm số lượng thực tế và đối chiếu với phiếu xuất kho, chứng từ liên quan, đảm bảo hàng hóa xuất khỏi kho đúng chủng loại và số lượng đã được phê duyệt.</li>
             <li>Thực hiện đúng quy trình đóng mở kho, niêm phong xe tải hoặc container sau khi hoàn tất xếp hàng nhằm đảm bảo an toàn hàng hóa, phòng ngừa thất thoát hoặc tráo đổi trong quá trình vận chuyển.</li>
@@ -2289,10 +2309,10 @@ main .sec-outro { border-left:0 !important; }
               <span class="dc-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
             </button>
           </h3>
+          <p class="dc-desc">Phòng điều khiển trung tâm là nơi quan sát được toàn khu cùng một lúc, thấy được cả những vị trí lực lượng tuần tra chưa kịp có mặt. Nhân viên trực camera theo dõi liên tục, xác minh tín hiệu báo động và điều phối các chốt tiếp cận hiện trường.</p>
         </div>
         <div class="dc-panel" id="dp-3" role="region" aria-labelledby="db-3" hidden>
           <div class="dc-body">
-            <p class="dc-desc">Phòng điều khiển trung tâm là nơi quan sát được toàn khu cùng một lúc, thấy được cả những vị trí lực lượng tuần tra chưa kịp có mặt. Nhân viên trực camera theo dõi liên tục, xác minh tín hiệu báo động và điều phối các chốt tiếp cận hiện trường.</p>
             <ul>
             <li>Theo dõi liên tục hệ thống camera giám sát nhằm kịp thời phát hiện và ghi nhận các dấu hiệu bất thường như người lạ xâm nhập, hành vi vi phạm nội quy, nguy cơ cháy nổ hoặc các sự cố an ninh khác.</li>
             <li>Phát hiện sự cố qua hệ thống camera, thông báo qua bộ đàm hoặc các kênh liên lạc nội bộ cho đội tuần tra, bảo vệ cổng hoặc bộ phận liên quan để tiếp cận hiện trường và xử lý kịp thời.</li>
@@ -2318,10 +2338,10 @@ main .sec-outro { border-left:0 !important; }
               <span class="dc-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
             </button>
           </h3>
+          <p class="dc-desc">Mỗi ca trực đều phải để lại dấu vết bằng văn bản thì ban quản lý mới nắm được thực trạng an ninh của khu công nghiệp. Nhân viên bảo vệ ghi nhật ký ca trực, thống kê sự việc phát sinh và đề xuất điều chỉnh cho những ca sau.</p>
         </div>
         <div class="dc-panel" id="dp-4" role="region" aria-labelledby="db-4" hidden>
           <div class="dc-body">
-            <p class="dc-desc">Mỗi ca trực đều phải để lại dấu vết bằng văn bản thì ban quản lý mới nắm được thực trạng an ninh của khu công nghiệp. Nhân viên bảo vệ ghi nhật ký ca trực, thống kê sự việc phát sinh và đề xuất điều chỉnh cho những ca sau.</p>
             <ul>
             <li>Ghi chép nhật ký ca trực, thống kê các sự việc xảy ra trong khu công nghiệp.</li>
             <li>Báo cáo chi tiết về tình hình an ninh, các sự cố phát sinh cho cấp trên.</li>
@@ -3379,7 +3399,6 @@ main .sec-outro { border-left:0 !important; }
     if (!btn) return;
     btn.addEventListener('click', function () {
       var dangMo = btn.getAttribute('aria-expanded') === 'true';
-      if (dangMo && item.classList.contains('duty-card') && window.matchMedia('(min-width:901px)').matches) return;
       // Accordion LOẠI TRỪ: mở cái nào thì cái còn lại trong cùng nhóm tự đóng
       if (!dangMo) {
         nhomCua(item).forEach(function (anhEm) {
