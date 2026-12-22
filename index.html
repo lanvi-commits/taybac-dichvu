@@ -1824,6 +1824,12 @@ caption.vh { height:0; padding:0; margin:0; border:0; overflow:hidden; clip-path
 /* Tiêu đề H3 đứng đầu khối + tiêu đề aside: cùng kiểu tiêu đề khối Khách hàng của HM (xanh, in hoa, giữa) */
 #h3-kcn, #h3-danh-gia, #rel-h { font-weight:700; color:var(--brand-accent); text-transform:uppercase; text-align:center; margin-bottom:12px; }
 
+
+/* Ô ảnh đã có ảnh thật (22/12): giữ khung .img-todo (JS đổi ảnh theo mục đang mở), bỏ kiểu ô trống */
+#vi-sao .img-todo.has-photo, #nhiem-vu .img-todo.has-photo { padding:0; border:0; background:none; overflow:hidden; border-radius:var(--brand-radius-md, 12px); }
+#vi-sao .img-todo.has-photo img, #nhiem-vu .img-todo.has-photo img { display:block; width:100%; height:100%; object-fit:cover; }
+#vi-sao .why-media .img-todo.has-photo { min-height:320px; }
+#nhiem-vu .dc-media .img-todo.has-photo img { object-position:50% 40%; }
 </style>
 </head>
 <body>
@@ -2027,30 +2033,12 @@ caption.vh { height:0; padding:0; margin:0; border:0; overflow:hidden; clip-path
              câu chung chung. Khi có ảnh thật, thay <div> bằng <img> là xong,
              JS không phải sửa. -->
         <div class="why-media">
-          <div class="img-todo" data-vs-slot="1">
-            <b>Slot ảnh 1/6</b>
-            <span>Cần ảnh thật: kho nguyên vật liệu / bãi container trong KCN, bảo vệ đang kiểm tra niêm phong</span>
-          </div>
-          <div class="img-todo" data-vs-slot="2" hidden>
-            <b>Slot ảnh 2/6</b>
-            <span>Cần ảnh thật: chốt cổng KCN, bảo vệ kiểm tra giấy tờ và barie xe tải ra vào</span>
-          </div>
-          <div class="img-todo" data-vs-slot="3" hidden>
-            <b>Slot ảnh 3/6</b>
-            <span>Cần ảnh thật: bảo vệ kiểm tra tủ chữa cháy hoặc thao tác bình chữa cháy trong khuôn viên nhà máy</span>
-          </div>
-          <div class="img-todo" data-vs-slot="4" hidden>
-            <b>Slot ảnh 4/6</b>
-            <span>Cần ảnh thật: lối vào xưởng, bảo vệ nhắc công nhân đội mũ và mặc đồ bảo hộ</span>
-          </div>
-          <div class="img-todo" data-vs-slot="5" hidden>
-            <b>Slot ảnh 5/6</b>
-            <span>Cần ảnh thật: sảnh lễ tân nhà máy, bảo vệ đồng phục chỉnh tề chào đón khách</span>
-          </div>
-          <div class="img-todo" data-vs-slot="6" hidden>
-            <b>Slot ảnh 6/6</b>
-            <span>Cần ảnh thật: bảng phân ca / cảnh đổi ca trực của tổ bảo vệ tại KCN</span>
-          </div>
+          <div class="img-todo has-photo" data-vs-slot="1"><img src="img/kcn/bao-ve-nha-xuong.webp" width="560" height="350" loading="lazy" decoding="async" alt="Nhân viên bảo vệ Ngày &amp; Đêm canh khu bãi container của nhà xưởng"></div>
+          <div class="img-todo has-photo" data-vs-slot="2" hidden><img src="img/kcn/phuong-an-bao-ve-co-quan-doanh-nghiep.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Đội bảo vệ Ngày &amp; Đêm tại cổng ra vào có chốt bảo vệ"></div>
+          <div class="img-todo has-photo" data-vs-slot="3" hidden><img src="img/kcn/nhan-vien-bao-ve-thuc-tap-chua-chay-voi-cong-an.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Nhân viên bảo vệ thực tập chữa cháy cùng lực lượng công an"></div>
+          <div class="img-todo has-photo" data-vs-slot="4" hidden><img src="img/kcn/danh-gia-tinh-hinh-thuc-te-cua-muc-tieu-bao-ve-3.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Nhân viên bảo vệ hướng dẫn công nhân đội mũ bảo hộ tại mục tiêu"></div>
+          <div class="img-todo has-photo" data-vs-slot="5" hidden><img src="img/kcn/bao-ve-ngay-dem-tai-nha-may-sua-da-nang.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Đội bảo vệ Ngày &amp; Đêm trong đồng phục trước cổng nhà máy sữa Đà Nẵng"></div>
+          <div class="img-todo has-photo" data-vs-slot="6" hidden><img src="img/kcn/to-truong-giao-ban-doi-bao-ve-nha-may-yokohama.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Tổ trưởng giao ban đội bảo vệ trước ca trực tại nhà máy Yokohama"></div>
         </div>
 
         <ul class="acc">
@@ -2146,10 +2134,7 @@ caption.vh { height:0; padding:0; margin:0; border:0; overflow:hidden; clip-path
             <li>Nhận và chuyển giao thư từ, bưu phẩm, công văn cho bộ phận hành chính.</li>
             <li>Ngăn chặn tuyệt đối người không có thẩm quyền, người có biểu hiện nghi vấn (say xỉn, mang vũ khí) vào khu công nghiệp.</li>
           </ul>
-            <div class="dc-media"><div class="img-todo">
-            <b>Slot ảnh 1/4 còn thiếu</b>
-            <span>Cần ảnh thật: chốt cổng đang kiểm tra xe tải / container ra vào KCN</span>
-          </div></div>
+            <div class="dc-media"><div class="img-todo has-photo"><img src="img/kcn/kiem-soat-nha-xe.webp" width="720" height="450" loading="lazy" decoding="async" alt="Nhân viên bảo vệ kiểm soát phương tiện ra vào nhà máy"></div></div>
 
             <!-- CHANGE #40 (05/09) — CTA gọi, ban đầu CHỈ đặt dưới ảnh của thẻ 1
                  theo yêu cầu khách.
@@ -2192,10 +2177,7 @@ caption.vh { height:0; padding:0; margin:0; border:0; overflow:hidden; clip-path
             <li>Kiểm tra và phát hiện các dấu hiệu bất thường như rò rỉ nước, chập điện, nguy cơ cháy nổ, xâm nhập trái phép và báo cáo ngay cho bộ phận kỹ thuật, ban quản lý hoặc cơ quan chức năng khi cần thiết.</li>
             <li>Duy trì trực an ninh 24/7 không ngắt quãng, kể cả ngày lễ, Tết, tập trung kiểm tra các điểm mù camera – nơi hệ thống giám sát không phủ sóng. Đây là điểm yếu mà kẻ xấu thường lợi dụng.</li>
           </ul>
-            <div class="dc-media"><div class="img-todo">
-            <b>Slot ảnh 2/4 còn thiếu</b>
-            <span>Cần ảnh thật: bảo vệ tuần tra ban đêm dọc hàng rào / khu nhà xưởng</span>
-          </div></div>
+            <div class="dc-media"><div class="img-todo has-photo"><img src="img/kcn/tuan-tra-kho.webp" width="720" height="450" loading="lazy" decoding="async" alt="Nhân viên bảo vệ tuần tra bên trong kho hàng"></div></div>
 
             <!-- CHANGE #82 — CTA thẻ 2 -->
             <div class="duty-cta">
@@ -2225,10 +2207,7 @@ caption.vh { height:0; padding:0; margin:0; border:0; overflow:hidden; clip-path
             <!-- ⚠ AUDIT A3: bản gốc thiếu chữ "S" đầu câu ("ắp xếp"). Giữ nguyên. -->
             <li>ắp xếp và hướng dẫn xe tải di chuyển vào đúng vị trí cửa xuất hàng (loading dock) theo thứ tự hợp lý, đảm bảo lưu thông thông suốt và tránh ùn tắc trong khu vực kho.</li>
           </ul>
-            <div class="dc-media"><div class="img-todo">
-            <b>Slot ảnh 3/4 còn thiếu</b>
-            <span>Cần ảnh thật: giám sát khu xuất nhập hàng / loading dock, niêm phong container</span>
-          </div></div>
+            <div class="dc-media"><div class="img-todo has-photo"><img src="img/kcn/kiem-tra-hang-hoa.webp" width="560" height="350" loading="lazy" decoding="async" alt="Nhân viên bảo vệ kiểm tra hàng hoá khi xuất nhập kho"></div></div>
 
             <!-- CHANGE #82 — CTA thẻ 3 -->
             <div class="duty-cta">
@@ -2257,10 +2236,7 @@ caption.vh { height:0; padding:0; margin:0; border:0; overflow:hidden; clip-path
             <li>Phát hiện sự cố qua hệ thống camera, thông báo qua bộ đàm hoặc các kênh liên lạc nội bộ cho đội tuần tra, bảo vệ cổng hoặc bộ phận liên quan để tiếp cận hiện trường và xử lý kịp thời.</li>
             <li>Theo dõi và vận hành tủ báo cháy trung tâm; tiếp nhận, xác minh và phân loại tín hiệu báo động thật giả nhằm kích hoạt đúng quy trình ứng phó khẩn cấp theo quy định.</li>
           </ul>
-            <div class="dc-media"><div class="img-todo">
-            <b>Slot ảnh 4/4 còn thiếu</b>
-            <span>Cần ảnh thật: nhân viên trực phòng điều khiển trung tâm, tường màn hình camera</span>
-          </div></div>
+            <div class="dc-media"><div class="img-todo has-photo"><img src="img/kcn/bao-ve-tai-cong-chinh-co-quan.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Nhân viên bảo vệ trực bàn có màn hình giám sát tại cổng"></div></div>
 
             <!-- CHANGE #82 — CTA thẻ 4 -->
             <div class="duty-cta">
@@ -3297,7 +3273,7 @@ caption.vh { height:0; padding:0; margin:0; border:0; overflow:hidden; clip-path
   var whyImg = document.getElementById('why-img');
   // Dung chung cho CA HAI loai accordion: the nhiem vu (muc 2) + muc 5
   var accItems = Array.prototype.slice.call(
-        document.querySelectorAll('.acc-item, .duty-card'));
+        document.querySelectorAll('.duty-card'));  // .acc-item do JS Hóc Môn lo (chạy 2 lần = bấm không mở)
 
   // Đặt trạng thái mở/đóng cho MỘT mục
   function datTrangThai(item, mo) {
@@ -3357,6 +3333,14 @@ caption.vh { height:0; padding:0; margin:0; border:0; overflow:hidden; clip-path
     });
   });
 
+
+  /* Vì sao: JS HM mở/đóng mục; ở đây chỉ đổi ảnh theo mục vừa mở (setTimeout để chạy sau handler của HM) */
+  Array.prototype.forEach.call(document.querySelectorAll('#vi-sao .acc-item'), function (item) {
+    var b = item.querySelector('.acc-btn'); if (!b) return;
+    b.addEventListener('click', function () {
+      setTimeout(function () { if (b.getAttribute('aria-expanded') === 'true') doiSlotAnh(item); }, 0);
+    });
+  });
   /* ---- Slider dịch vụ liên quan — CHANGE #40 -----------------------------
      Chỉ làm 2 việc: bấm nút thì cuộn đúng MỘT thẻ, và tắt nút khi đã chạm đầu
      hoặc cuối. Không tự chạy, không vòng lặp vô tận: khối này là điều hướng
